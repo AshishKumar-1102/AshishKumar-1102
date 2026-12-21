@@ -44,29 +44,6 @@
 ![GitHub contribution snake](https://raw.githubusercontent.com/your-username/your-username/output/github-contribution-grid-snake-dark.svg)
 
 
-name: GitHub Profile Summary Cards
 
-on:
-  schedule:
-    # Runs once every day
-    - cron: "0 0 * * *"
-  workflow_dispatch: # Lets you run it manually
-  push:
-    branches:
-      - main
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    name: generate-github-profile-summary-cards
-
-    steps:
-      - uses: actions/checkout@v4
-      - uses: vn7n24fzkq/github-profile-summary-cards@release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          USERNAME: ${{ github.repository_owner }}
-          UTC_OFFSET: 5.5
 
 
