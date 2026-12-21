@@ -41,7 +41,7 @@
 
 
 ## 🐍 Contribution Snake
-![GitHub contribution snake](https://raw.githubusercontent.com/your-username/your-username/output/github-contribution-grid-snake-dark.svg)
+![GitHub contribution snake](https://raw.githubusercontent.com/AshishKumar-1102/AshishKumar-1102/output/github-contribution-grid-snake-dark.svg)
 
 
 
