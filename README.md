@@ -44,12 +44,29 @@
 ![GitHub contribution snake](https://raw.githubusercontent.com/your-username/your-username/output/github-contribution-grid-snake-dark.svg)
 
 
-## 📊 GitHub Analytics Dashboard
+name: GitHub Profile Summary Cards
 
-![Profile Details](https://raw.githubusercontent.com/AshishKumar-1102/AshishKumar-1102/main/profile-summary-cards-output/github_dark/0-profile-details.svg)
+on:
+  schedule:
+    # Runs once every day
+    - cron: "0 0 * * *"
+  workflow_dispatch: # Lets you run it manually
+  push:
+    branches:
+      - main
 
-![Top Languages by Repo](https://raw.githubusercontent.com/AshishKumar-1102/AshishKumar-1102/main/profile-summary-cards-output/github_dark/1-repos-per-language.svg)
-![Top Languages by Commit](https://raw.githubusercontent.com/AshishKumar-1102/AshishKumar-1102/main/profile-summary-cards-output/github_dark/2-most-commit-language.svg)
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: generate-github-profile-summary-cards
 
-![Stats](https://raw.githubusercontent.com/AshishKumar-1102/AshishKumar-1102/main/profile-summary-cards-output/github_dark/3-stats.svg)
-![Commits by Time of Day](https://raw.githubusercontent.com/AshishKumar-1102/AshishKumar-1102/main/profile-summary-cards-output/github_dark/4-productive-time.svg)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          UTC_OFFSET: 5.5
+
+
